@@ -22,10 +22,20 @@ assets/
 ## 怎么改
 
 - **改名字 / 简介 / 项目 / 友链 / 关于**：打开 `index.html`，按中文注释找到对应区块，直接改文字。
-- **换头像**：把图片命名为 `avatar.png`，覆盖 `assets/images/avatar.png`（正方形，建议 512×512 以上）。
-- **换壁纸**：把图片命名为 `wallpaper.jpg`，覆盖 `assets/images/wallpaper.jpg`（建议 1920×1080 以上）。
+- **换头像**：准备一张正方形图片，命名成 `avatar.png`，覆盖 `assets/images/avatar.png`（建议 512×512 以上）。
+- **换壁纸**：准备一张横图，命名成 `wallpaper.jpg`，覆盖 `assets/images/wallpaper.jpg`（建议 1920×1080 以上）。
 - **换主题色**：打开 `assets/style.css`，改最上面 `:root` 里的 `--accent` 和 `--accent-2`。
-- **加 B 站 / 邮箱链接**：在 `index.html` 里找到 `<span class="social is-todo">`，换成 `<a class="social" href="你的链接">`。
+- **改社交链接**：在 `index.html` 里找到 `socials` 那几行，改 `href`；想加邮箱就照着 B 站那行加一个 `mailto:` 链接。
+
+> 图片格式要和后缀一致：把 `.jpg` 直接改名成 `.png` 不算换格式，有的浏览器会显示不出来。不确定的话用画图/截图工具另存为对应格式。
+
+## 换完看不到更新？
+
+GitHub Pages 会把页面和图片缓存约 10 分钟。刚同步完就刷新，浏览器很可能还在用旧文件。
+
+- 电脑：按 `Ctrl + F5` 强制刷新（Mac 上 `Cmd + Shift + R`）
+- 手机：用无痕窗口打开，或等 10 分钟左右再试
+- 确认打开的是 <https://qianruawa.github.io/>，不是电脑里的本地文件
 
 ## 本地预览
 
@@ -49,6 +59,6 @@ git push origin main
 
 ## 还没填的
 
-- B 站主页、邮箱链接（`index.html` 里标了 `is-todo`）
 - 项目卡片的真实名称、介绍和链接
 - 友链内容
+- 邮箱（想放的话）
