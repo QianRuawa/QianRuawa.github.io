@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>工坊开张 · QR's Workshop</title>
+  <meta name="description" content="为什么开这个网站，这里打算放什么，以及给自己定的三条写作规矩。">
+  <meta name="theme-color" content="#080a0e">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('qr-theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.dataset.theme = savedTheme;
+    } catch (e) {}
+    document.documentElement.classList.add('js');
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="QR's Workshop 首页">
+        <span class="brand-mark" aria-hidden="true">QR</span>
+        <span class="brand-text">
+          <strong>QR's Workshop</strong>
+          <em>潜入的数字工坊</em>
+        </span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="主导航">
+        <a class="nav-link" href="/">首页</a>
+        <a class="nav-link" href="/wiki/">Wiki</a>
+        <a class="nav-link" href="/mods/">Mods</a>
+        <a class="nav-link is-active" href="/notes/" aria-current="page">笔记</a>
+        <a class="nav-link" href="/about/">关于</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换配色" aria-pressed="false">
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2"/>
+            <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>
+          </svg>
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z"/>
+          </svg>
+        </button>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main" id="main">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="面包屑" style="padding-top:28px">
+        <a href="/">首页</a>
+        <span aria-hidden="true">/</span>
+        <a href="/notes/">笔记</a>
+        <span aria-hidden="true">/</span>
+        <span>工坊开张</span>
+      </nav>
+    </div>
+
+    <div class="wrap doc-layout single">
+      <article class="doc">
+        <div class="doc-kicker">
+          <span class="tag">笔记</span>
+          <span aria-hidden="true">·</span>
+          <span>2026.12.08</span>
+          <span aria-hidden="true">·</span>
+          <span>约 3 分钟</span>
+        </div>
+        <h1>工坊开张</h1>
+        <p class="doc-lede">
+          第一篇笔记，顺便当作这个站点的使用说明。为什么开这个站、这里放什么、以及我自己打算守的三条规矩。
+        </p>
+
+        <div class="prose">
+          <h2>为什么又开一个网站</h2>
+          <p>东西散在网盘、聊天记录和几个本地文件夹里。想找一份两年前写的设定，得先回忆它当时存在哪。我需要一个固定地址：打开就能看，发给别人也能看。</p>
+          <p>GitHub Pages 不要钱，改一个文件就能上线，也不用维护服务器。对我来说刚好。</p>
+
+          <h2>这里放什么</h2>
+          <p>三样东西：</p>
+          <ul>
+            <li><strong>游戏设计文档</strong>：世界观、系统、关卡、数值。写成别人能读的样子。</li>
+            <li><strong>Mod 作品</strong>：做完的、做了一半的，还有只有想法的。</li>
+            <li><strong>笔记</strong>：就是现在这类东西。记过程，不记结论。</li>
+          </ul>
+
+          <h2>三条规矩</h2>
+          <ol>
+            <li>每篇文档标状态：草案 / 修订 / 定稿。草案可以难看，但不能假装是定稿。</li>
+            <li>先做出来，再改好。卡在第三版排版上的时间，够把第一版上线了。</li>
+            <li>不为了更新而更新。没东西写就空着，空着也比凑字数强。</li>
+          </ol>
+
+          <h2>关于技术</h2>
+          <p>纯 HTML + CSS，加一点点 JavaScript。没有框架，没有构建，没有依赖。</p>
+          <p>好处是十年后打开还能用，坏处是加东西得自己动手。我认这个交换。</p>
+
+          <h2>接下来</h2>
+          <p>把 Wiki 的目录填满，上架第一个 Mod。进度会写在首页的「工坊计划」里。</p>
+          <p>下一篇文章见。</p>
+        </div>
+
+        <div class="doc-foot">
+          <a href="/notes/">← 返回笔记</a>
+          <span>写于 2026.12.08</span>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="foot-brand">
+        <span class="brand-mark" aria-hidden="true">QR</span>
+        <p class="foot-line">潜入的数字工坊<br>游戏设计 · Mod · 笔记</p>
+      </div>
+      <nav class="foot-nav" aria-label="页脚导航">
+        <a href="/">首页</a>
+        <a href="/wiki/">游戏设计 Wiki</a>
+        <a href="/mods/">Mod 作品</a>
+        <a href="/notes/">笔记与存档</a>
+        <a href="/about/">关于</a>
+      </nav>
+      <div class="foot-meta">
+        <p>本地时间 <span class="clock" id="clock">--:--</span> · UTC+8</p>
+        <p>© <span id="year">2026</span> 潜入 · 手写 HTML / CSS</p>
+        <a href="https://github.com/QianRuawa/QianRuawa.github.io" target="_blank" rel="noopener noreferrer">源码仓库 ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>

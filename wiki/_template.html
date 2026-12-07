@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>【文档标题】 · QR's Workshop</title>
+  <meta name="description" content="QR's Workshop 文档模板：复制到对应目录，替换占位内容即可。">
+  <meta name="theme-color" content="#080a0e">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('qr-theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.dataset.theme = savedTheme;
+    } catch (e) {}
+    document.documentElement.classList.add('js');
+  </script>
+</head>
+<body>
+  <!--
+    使用说明：
+    1. 把本文件复制到 world/ systems/ levels/ numbers/ method/ meta/ 之一；
+    2. 文件名改成小写英文加连字符，例如 combat-loop.html；
+    3. 替换下面所有【方括号】内容；
+    4. 回到 /wiki/index.html 添加一条列表项，分类计数加一。
+  -->
+  <a class="skip" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="QR's Workshop 首页">
+        <span class="brand-mark" aria-hidden="true">QR</span>
+        <span class="brand-text">
+          <strong>QR's Workshop</strong>
+          <em>潜入的数字工坊</em>
+        </span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="主导航">
+        <a class="nav-link" href="/">首页</a>
+        <a class="nav-link is-active" href="/wiki/" aria-current="page">Wiki</a>
+        <a class="nav-link" href="/mods/">Mods</a>
+        <a class="nav-link" href="/notes/">笔记</a>
+        <a class="nav-link" href="/about/">关于</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换配色" aria-pressed="false">
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2"/>
+            <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>
+          </svg>
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z"/>
+          </svg>
+        </button>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main" id="main">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="面包屑" style="padding-top:28px">
+        <a href="/">首页</a>
+        <span aria-hidden="true">/</span>
+        <a href="/wiki/">Wiki</a>
+        <span aria-hidden="true">/</span>
+        <span>【分类】</span>
+      </nav>
+    </div>
+
+    <div class="wrap doc-layout">
+      <article class="doc">
+        <div class="doc-kicker">
+          <span class="tag">【分类】</span>
+          <span aria-hidden="true">·</span>
+          <span>更新于 2026.12.08</span>
+          <span aria-hidden="true">·</span>
+          <span>约 N 分钟</span>
+        </div>
+        <h1>【文档标题】</h1>
+        <p class="doc-lede">
+          【三行以内说清这篇文档解决什么问题。读者看完这段应该知道要不要继续往下读。】
+        </p>
+
+        <div class="prose">
+          <p class="notice"><strong>这是文档模板。</strong>复制到对应目录后再替换内容，直接修改本文件会影响到所有引用它的地方。</p>
+
+          <h2>【第一节：先给结论或一句话概念】</h2>
+          <p>【正文。第一段先回答问题，别铺垫背景。】</p>
+
+          <h2>【第二节：规则或机制】</h2>
+          <p>【写清输入、反馈、边界。能用列表就别写成大段散文。】</p>
+          <ul>
+            <li>【要点】</li>
+            <li>【要点】</li>
+          </ul>
+
+          <h2>【第三节：例子或数据】</h2>
+          <table>
+            <thead>
+              <tr><th>【列名】</th><th>【列名】</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>【内容】</td><td>【内容】</td></tr>
+              <tr><td>【内容】</td><td>【内容】</td></tr>
+            </tbody>
+          </table>
+
+          <blockquote>
+            <p>【需要被记住的一句话。没有就删掉这段引用。】</p>
+          </blockquote>
+
+          <h2>下一步</h2>
+          <p>【这份文档接下来要验证或补充什么。】</p>
+
+          <h2>相关文档</h2>
+          <ul>
+            <li><a href="/wiki/">【文档名】</a> —— 【一句话说明关系】</li>
+          </ul>
+        </div>
+
+        <div class="doc-foot">
+          <a href="/wiki/">← 返回 Wiki</a>
+          <span>模板页</span>
+        </div>
+      </article>
+
+      <aside class="doc-aside" aria-label="文档信息">
+        <h2>文档信息</h2>
+        <dl>
+          <div class="info-row"><dt>分类</dt><dd>【分类】</dd></div>
+          <div class="info-row"><dt>状态</dt><dd>草案</dd></div>
+          <div class="info-row"><dt>建立</dt><dd>2026.12.08</dd></div>
+          <div class="info-row"><dt>更新</dt><dd>2026.12.08</dd></div>
+          <div class="info-row"><dt>篇幅</dt><dd>约 N 分钟</dd></div>
+        </dl>
+        <a class="btn btn-ghost" href="/wiki/">← 返回列表</a>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="foot-brand">
+        <span class="brand-mark" aria-hidden="true">QR</span>
+        <p class="foot-line">潜入的数字工坊<br>游戏设计 · Mod · 笔记</p>
+      </div>
+      <nav class="foot-nav" aria-label="页脚导航">
+        <a href="/">首页</a>
+        <a href="/wiki/">游戏设计 Wiki</a>
+        <a href="/mods/">Mod 作品</a>
+        <a href="/notes/">笔记与存档</a>
+        <a href="/about/">关于</a>
+      </nav>
+      <div class="foot-meta">
+        <p>本地时间 <span class="clock" id="clock">--:--</span> · UTC+8</p>
+        <p>© <span id="year">2026</span> 潜入 · 手写 HTML / CSS</p>
+        <a href="https://github.com/QianRuawa/QianRuawa.github.io" target="_blank" rel="noopener noreferrer">源码仓库 ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>

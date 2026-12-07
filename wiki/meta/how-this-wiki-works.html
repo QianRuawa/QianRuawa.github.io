@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>这本 Wiki 怎么用 · QR's Workshop</title>
+  <meta name="description" content="QR's Workshop 文档库的目录约定、单篇格式和新增文档的步骤。">
+  <meta name="theme-color" content="#080a0e">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('qr-theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.dataset.theme = savedTheme;
+    } catch (e) {}
+    document.documentElement.classList.add('js');
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="QR's Workshop 首页">
+        <span class="brand-mark" aria-hidden="true">QR</span>
+        <span class="brand-text">
+          <strong>QR's Workshop</strong>
+          <em>潜入的数字工坊</em>
+        </span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="主导航">
+        <a class="nav-link" href="/">首页</a>
+        <a class="nav-link is-active" href="/wiki/" aria-current="page">Wiki</a>
+        <a class="nav-link" href="/mods/">Mods</a>
+        <a class="nav-link" href="/notes/">笔记</a>
+        <a class="nav-link" href="/about/">关于</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换配色" aria-pressed="false">
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2"/>
+            <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>
+          </svg>
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z"/>
+          </svg>
+        </button>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main" id="main">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="面包屑" style="padding-top:28px">
+        <a href="/">首页</a>
+        <span aria-hidden="true">/</span>
+        <a href="/wiki/">Wiki</a>
+        <span aria-hidden="true">/</span>
+        <span>工具与规范</span>
+      </nav>
+    </div>
+
+    <div class="wrap doc-layout">
+      <article class="doc">
+        <div class="doc-kicker">
+          <span class="tag">工具与规范</span>
+          <span aria-hidden="true">·</span>
+          <span>更新于 2026.12.08</span>
+          <span aria-hidden="true">·</span>
+          <span>约 5 分钟</span>
+        </div>
+        <h1>这本 Wiki 怎么用</h1>
+        <p class="doc-lede">
+          这个文档库不追求完整，只追求一件事：下次打开时还能接着写。
+          以下是它的目录规则、单篇格式，以及新增一篇文档时要做的事。
+        </p>
+
+        <div class="prose">
+          <h2>目录怎么分</h2>
+          <p>按“写的时候在想什么”来分，不按游戏项目分。同一套设计语言可能会复用到不同的作品里，混在一起反而更好找。</p>
+
+          <table>
+            <thead>
+              <tr><th>目录</th><th>放什么</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>world/</code></td><td>世界规则、势力、历史、地理。能被一句话说清的部分放最前面。</td></tr>
+              <tr><td><code>systems/</code></td><td>核心循环、经济、成长、战斗。写清输入、反馈和边界。</td></tr>
+              <tr><td><code>levels/</code></td><td>关卡节奏、布局草图、遭遇设计。</td></tr>
+              <tr><td><code>numbers/</code></td><td>曲线、表格、平衡记录。数字要有来处。</td></tr>
+              <tr><td><code>method/</code></td><td>方法论、模板、拆解笔记。可以主观。</td></tr>
+              <tr><td><code>meta/</code></td><td>写作约定、更新日志、站点说明。</td></tr>
+            </tbody>
+          </table>
+
+          <h2>一篇文档长什么样</h2>
+          <p>固定四段：标题、开头信息、导语、正文。开头信息写分类、更新日期、状态和阅读时长。</p>
+          <p>状态只有三种，别自创：</p>
+          <ul>
+            <li><strong>草案</strong>：想到哪写到哪，允许前后矛盾，允许空白。</li>
+            <li><strong>修订</strong>：结构稳定了，正在补细节或做删改。</li>
+            <li><strong>定稿</strong>：可以拿给别人看，不用先解释“这个还没写完”。</li>
+          </ul>
+          <p>每篇结尾留两行：<em>下一步</em>和<em>相关文档</em>。写不出“下一步”的文档，多半是还没想清楚。</p>
+
+          <blockquote>
+            <p>写文档的第一目标不是给别人看，是让三个月后的自己不用重新想一遍。</p>
+          </blockquote>
+
+          <h2>新增一篇的步骤</h2>
+          <ol>
+            <li>复制 <a href="/wiki/_template.html">文档模板</a> 到对应目录，重命名为英文短名，例如 <code>wiki/systems/combat-loop.html</code>。</li>
+            <li>改 <code>&lt;title&gt;</code>、<code>&lt;h1&gt;</code> 和顶部信息：分类、日期、状态、时长。</li>
+            <li>正文用 <code>&lt;h2&gt;</code> 分节。表格、引用、代码、列表都已经有样式，不用写额外 CSS。</li>
+            <li>回到 <a href="/wiki/">Wiki 首页</a>，在文档列表里加一条，并把左侧分类的计数加一。</li>
+            <li>本地打开看一眼，没问题再提交。</li>
+          </ol>
+
+          <h2>命名与链接</h2>
+          <ul>
+            <li>目录和文件名用小写英文加连字符，<strong>不要空格</strong>。中文标题放在页面内容里，不放进网址。</li>
+            <li>站内链接一律用根路径，例如 <code>/wiki/method/gdd-outline.html</code>，从任何层级都能打开。</li>
+            <li>锚点用英文小写，例如 <code>#core-loop</code>。</li>
+          </ul>
+
+          <h2>维护记录</h2>
+          <table>
+            <thead>
+              <tr><th>日期</th><th>改动</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>2026.12.08</td><td>建立 Wiki 骨架，写下本文和文档模板。</td></tr>
+            </tbody>
+          </table>
+
+          <p>下一步：把第一份真实设计稿放进 <code>world/</code>，顺便验证这套格式好不好用。不好用就改，别将就。</p>
+        </div>
+
+        <div class="doc-foot">
+          <a href="/wiki/">← 返回 Wiki</a>
+          <a href="/wiki/method/gdd-outline.html">下一篇：GDD 写作骨架 →</a>
+        </div>
+      </article>
+
+      <aside class="doc-aside" aria-label="文档信息">
+        <h2>文档信息</h2>
+        <dl>
+          <div class="info-row"><dt>分类</dt><dd>工具与规范</dd></div>
+          <div class="info-row"><dt>状态</dt><dd>草案</dd></div>
+          <div class="info-row"><dt>建立</dt><dd>2026.12.08</dd></div>
+          <div class="info-row"><dt>更新</dt><dd>2026.12.08</dd></div>
+          <div class="info-row"><dt>篇幅</dt><dd>约 5 分钟</dd></div>
+        </dl>
+        <a class="btn btn-ghost" href="/wiki/">← 返回列表</a>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="foot-brand">
+        <span class="brand-mark" aria-hidden="true">QR</span>
+        <p class="foot-line">潜入的数字工坊<br>游戏设计 · Mod · 笔记</p>
+      </div>
+      <nav class="foot-nav" aria-label="页脚导航">
+        <a href="/">首页</a>
+        <a href="/wiki/">游戏设计 Wiki</a>
+        <a href="/mods/">Mod 作品</a>
+        <a href="/notes/">笔记与存档</a>
+        <a href="/about/">关于</a>
+      </nav>
+      <div class="foot-meta">
+        <p>本地时间 <span class="clock" id="clock">--:--</span> · UTC+8</p>
+        <p>© <span id="year">2026</span> 潜入 · 手写 HTML / CSS</p>
+        <a href="https://github.com/QianRuawa/QianRuawa.github.io" target="_blank" rel="noopener noreferrer">源码仓库 ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>

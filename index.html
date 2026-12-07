@@ -1,11 +1,231 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <title>QR's Workshop</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QR's Workshop · 潜入的数字工坊</title>
+  <meta name="description" content="潜入（QianRuawa）的数字工坊：游戏设计文档 Wiki、Mod 作品与个人笔记。一个还在施工中的个人站点。">
+  <meta name="theme-color" content="#080a0e">
+  <meta property="og:title" content="QR's Workshop · 潜入的数字工坊">
+  <meta property="og:description" content="游戏设计文档、Mod 作品与个人笔记。">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('qr-theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.dataset.theme = savedTheme;
+    } catch (e) {}
+    document.documentElement.classList.add('js');
+  </script>
 </head>
 <body>
-    <h1>欢迎来到 QR 的数字工坊</h1>
-    <p>这里将会存放我的游戏设计文档 Wiki、Mod 作品以及个人笔记。</p>
+  <a class="skip" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="QR's Workshop 首页">
+        <span class="brand-mark" aria-hidden="true">QR</span>
+        <span class="brand-text">
+          <strong>QR's Workshop</strong>
+          <em>潜入的数字工坊</em>
+        </span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="主导航">
+        <a class="nav-link is-active" href="/" aria-current="page">首页</a>
+        <a class="nav-link" href="/wiki/">Wiki</a>
+        <a class="nav-link" href="/mods/">Mods</a>
+        <a class="nav-link" href="/notes/">笔记</a>
+        <a class="nav-link" href="/about/">关于</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换配色" aria-pressed="false">
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2"/>
+            <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>
+          </svg>
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z"/>
+          </svg>
+        </button>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main" id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>QR's Workshop · EST. 2026</p>
+          <h1 class="hero-title">
+            设计世界，<br>
+            制作模组，<br>
+            <span class="hl">记录过程</span>。
+          </h1>
+          <p class="lede">
+            我是潜入（QianRuawa）。这间工坊里放着三样东西：游戏设计文档、做过的 Mod，以及一些还没整理好的想法。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="/wiki/">进入 Wiki <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="/mods/">看看作品</a>
+          </div>
+          <dl class="hero-stats">
+            <div><dt>工坊分区</dt><dd>03</dd></div>
+            <div><dt>Wiki 文档</dt><dd>02</dd></div>
+            <div><dt>待办事项</dt><dd>∞</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-visual">
+          <div class="terminal" role="img" aria-label="终端窗口：qr@workshop 显示潜入是一名游戏设计与 Mod 制作者，目录里有 wiki、mods、notes、about，状态为建造中。">
+            <div class="term-bar" aria-hidden="true">
+              <span class="term-dots"><i></i><i></i><i></i></span>
+              <span class="term-title">qr@workshop — zsh</span>
+            </div>
+            <div class="term-body" id="terminal">
+              <div class="term-line"><span class="prompt">qr@workshop:~$</span> <span class="cmd">whoami</span></div>
+              <div class="term-line out">潜入 — 游戏设计 / Mod 制作 / 世界建造</div>
+              <div class="term-line"><span class="prompt">qr@workshop:~$</span> <span class="cmd">ls</span></div>
+              <div class="term-line out">wiki/    mods/    notes/    about/</div>
+              <div class="term-line"><span class="prompt">qr@workshop:~$</span> <span class="cmd">cat status.txt</span></div>
+              <div class="term-line out"><span class="ok">●</span> 建造中 — 欢迎随便看看</div>
+              <div class="term-line"><span class="prompt">qr@workshop:~$</span> <span class="term-caret" aria-hidden="true"></span></div>
+            </div>
+            <div class="term-foot" aria-hidden="true"><i></i> LAST BUILD · 2026.12.08</div>
+          </div>
+          <p class="hero-note">// 刚开张，家具还在陆续搬进来</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sections">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">01 — 工坊分区</p>
+          <h2>三个房间，各干各的活。</h2>
+          <p class="section-desc">Wiki 存设计，展架放 Mod，抽屉塞笔记。三间屋子，互不打扰。</p>
+        </div>
+
+        <div class="pillars">
+          <a class="pillar reveal" href="/wiki/">
+            <span class="pillar-idx">01</span>
+            <h3>游戏设计 Wiki <span class="pillar-en">/ GDD</span></h3>
+            <p>世界观、核心循环、系统与关卡。写给未来的自己，也写给愿意看的人。</p>
+            <ul class="pillar-tags">
+              <li>世界观</li><li>系统</li><li>关卡</li>
+            </ul>
+            <span class="pillar-go">打开文档库 <span aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="pillar reveal" href="/mods/">
+            <span class="pillar-idx">02</span>
+            <h3>Mod 作品 <span class="pillar-en">/ MODS</span></h3>
+            <p>已经发布的、正在打磨的，还有只活在设计稿里的模组。展架目前还空着。</p>
+            <ul class="pillar-tags">
+              <li>角色</li><li>界面</li><li>玩法</li>
+            </ul>
+            <span class="pillar-go">逛逛展架 <span aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="pillar reveal" href="/notes/">
+            <span class="pillar-idx">03</span>
+            <h3>笔记与存档 <span class="pillar-en">/ NOTES</span></h3>
+            <p>零散想法、踩坑记录、工具配置。不保证有用，但都真实。</p>
+            <ul class="pillar-tags">
+              <li>随笔</li><li>记录</li><li>配置</li>
+            </ul>
+            <span class="pillar-go">翻翻抽屉 <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="roadmap">
+      <div class="wrap">
+        <div class="section-head split">
+          <div>
+            <p class="eyebrow">02 — 工坊计划</p>
+            <h2>正在建造。</h2>
+          </div>
+          <p class="section-desc">想到什么就加什么。进度会在这里更新，不报喜不报忧。</p>
+        </div>
+
+        <ol class="roadmap">
+          <li class="rm-item reveal">
+            <span class="rm-date">2026.12.08</span>
+            <div class="rm-body">
+              <h3>网站上线</h3>
+              <p>主页第一版完成，qianruawa.github.io 已经能访问。</p>
+            </div>
+            <span class="chip chip-done">完成</span>
+          </li>
+          <li class="rm-item reveal">
+            <span class="rm-date">现在</span>
+            <div class="rm-body">
+              <h3>搭好 Wiki 骨架</h3>
+              <p>目录、文档模板和第一篇说明文档，先把写东西的地方准备好。</p>
+            </div>
+            <span class="chip chip-doing">进行中</span>
+          </li>
+          <li class="rm-item reveal">
+            <span class="rm-date">下一步</span>
+            <div class="rm-body">
+              <h3>上架第一个 Mod</h3>
+              <p>先挑一个自己玩得最多、改得最顺手的作品。</p>
+            </div>
+            <span class="chip chip-next">待开始</span>
+          </li>
+          <li class="rm-item reveal">
+            <span class="rm-date">之后</span>
+            <div class="rm-body">
+              <h3>写一篇完整的 GDD 范例</h3>
+              <p>把一份真实的设计文档整理脱敏，当作模板放出来。</p>
+            </div>
+            <span class="chip chip-next">待开始</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="wrap closing">
+        <p class="eyebrow">03 — 保持联系</p>
+        <h2>工坊的门一直开着。</h2>
+        <p class="section-desc">有新东西会先出现在 Wiki 和笔记里。想聊游戏设计、Mod，或者网站本身，去 GitHub 找我。</p>
+        <div class="hero-actions">
+          <a class="btn btn-ghost" href="https://github.com/QianRuawa" target="_blank" rel="noopener noreferrer">GitHub @QianRuawa <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-ghost" href="/about/">关于这个站</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="foot-brand">
+        <span class="brand-mark" aria-hidden="true">QR</span>
+        <p class="foot-line">潜入的数字工坊<br>游戏设计 · Mod · 笔记</p>
+      </div>
+      <nav class="foot-nav" aria-label="页脚导航">
+        <a href="/">首页</a>
+        <a href="/wiki/">游戏设计 Wiki</a>
+        <a href="/mods/">Mod 作品</a>
+        <a href="/notes/">笔记与存档</a>
+        <a href="/about/">关于</a>
+      </nav>
+      <div class="foot-meta">
+        <p>本地时间 <span class="clock" id="clock">--:--</span> · UTC+8</p>
+        <p>© <span id="year">2026</span> 潜入 · 手写 HTML / CSS</p>
+        <a href="https://github.com/QianRuawa/QianRuawa.github.io" target="_blank" rel="noopener noreferrer">源码仓库 ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/site.js" defer></script>
 </body>
 </html>
