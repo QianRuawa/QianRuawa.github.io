@@ -39,6 +39,38 @@ assets/
 
 > 图片格式要和后缀一致：把 `.jpg` 直接改名成 `.png` 不算换格式，有的浏览器会显示不出来。不确定的话用画图/截图工具另存为对应格式。
 
+## 社交图标
+
+头像下面的 GitHub、B 站现在是内联 SVG 图标：不用加载图标库，颜色会跟着明暗主题变化。
+
+想加 QQ、邮箱或其他平台，按这个流程：
+
+1. 找图标 SVG：看 [Simple Icons](https://simpleicons.org/)（品牌图标，CC0）、[Iconify](https://icon-sets.iconify.design/)、[Lucide](https://lucide.dev/icons/)（通用图标，如信件、链接），或 [iconfont](https://www.iconfont.cn/)（中文站，注意单个图标的授权）。
+2. 在 `index.html` 的 `socials` 里复制一个 `<a class="social">...</a>`，改 `href`、`aria-label`、`title`。
+3. 把里面的 `<svg>` 换成新图标的 `<svg>`，只保留 `viewBox`、`<path>`，用 `fill="currentColor"` 或 `stroke="currentColor"`，不要写死颜色，否则切换主题时不会变色。
+
+QQ 和邮箱的参考写法（把 QQ 号 / 邮箱换成自己的再取消注释）：
+
+```html
+<!-- QQ -->
+<a class="social" href="https://wpa.qq.com/msgrd?v=3&amp;uin=你的QQ号&amp;site=qq&amp;menu=yes"
+   target="_blank" rel="noopener" aria-label="QQ" title="QQ">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+    <path d="M21.395 15.035a40 40 0 0 0-.803-2.264l-1.079-2.695c.001-.032.014-.562.014-.836C19.526 4.632 17.351 0 12 0S4.474 4.632 4.474 9.241c0 .274.013.804.014.836l-1.08 2.695a39 39 0 0 0-.802 2.264c-1.021 3.283-.69 4.643-.438 4.673.54.065 2.103-2.472 2.103-2.472 0 1.469.756 3.387 2.394 4.771-.612.188-1.363.479-1.845.835-.434.32-.379.646-.301.778.343.578 5.883.369 7.482.189 1.6.18 7.14.389 7.483-.189.078-.132.132-.458-.301-.778-.483-.356-1.233-.646-1.846-.836 1.637-1.384 2.393-3.302 2.393-4.771 0 0 1.563 2.537 2.103 2.472.251-.03.581-1.39-.438-4.673"></path>
+  </svg>
+</a>
+
+<!-- 邮箱 -->
+<a class="social" href="mailto:你的邮箱" aria-label="邮箱" title="邮箱">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+  </svg>
+</a>
+```
+
+> 品牌图标（GitHub、B 站、QQ 等）的版权归各平台，放在个人主页用来链接自己的账号没问题，但不要改动标志或拿去做成自己的品牌。
+
 ## 换完看不到更新？
 
 GitHub Pages 会把页面和图片缓存约 10 分钟。刚同步完就刷新，浏览器很可能还在用旧文件。

@@ -199,22 +199,29 @@ code {
 }
 
 .social {
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 12px;
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 50%;
   background: var(--glass-2);
-  font-size: 12px;
   color: var(--muted);
   text-decoration: none;
-  transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+  transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+}
+
+.social svg {
+  display: block;
+  width: 17px;
+  height: 17px;
 }
 
 a.social:hover {
   color: var(--ink);
   border-color: var(--line-strong);
   background: rgba(255, 255, 255, 0.07);
+  transform: translateY(-1px);
 }
 
 .social.is-todo {
