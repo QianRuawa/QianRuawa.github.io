@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>页面走丢了</title>
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0a0f18">
+  <script>
+    (function () {
+      var theme = "dark";
+      try {
+        if (localStorage.getItem("theme") === "light") theme = "light";
+      } catch (error) {}
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", theme === "light" ? "#e9f2fa" : "#0a0f18");
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/style.css">
 </head>

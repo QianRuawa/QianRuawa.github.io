@@ -11,7 +11,7 @@ index.html              首页（所有文字都在这里改）
 404.html                404 页面
 assets/
   style.css             样式（颜色变量在文件最上面）
-  main.js               一点点交互：年份、导航高亮
+  main.js               一点点交互：明暗切换、年份、导航高亮
   favicon.svg           网站图标
   images/
     avatar.png          头像（替换成自己的）
@@ -24,8 +24,18 @@ assets/
 - **改名字 / 简介 / 项目 / 友链 / 关于**：打开 `index.html`，按中文注释找到对应区块，直接改文字。
 - **换头像**：准备一张正方形图片，命名成 `avatar.png`，覆盖 `assets/images/avatar.png`（建议 512×512 以上）。
 - **换壁纸**：准备一张横图，命名成 `wallpaper.jpg`，覆盖 `assets/images/wallpaper.jpg`（建议 1920×1080 以上）。
-- **换主题色**：打开 `assets/style.css`，改最上面 `:root` 里的 `--accent` 和 `--accent-2`。
+- **换主题色**：打开 `assets/style.css`，深色改最上面 `:root` 里的 `--accent` 和 `--accent-2`；浅色改 `:root[data-theme="light"]` 里对应变量。
 - **改社交链接**：在 `index.html` 里找到 `socials` 那几行，改 `href`；想加邮箱就照着 B 站那行加一个 `mailto:` 链接。
+
+## 明暗切换
+
+头像卡片右上角有个按钮：深色时显示太阳，浅色时显示月亮，点一下切换。默认是深色。
+
+刷新、关掉页面再打开，会记住上次的选择（存在浏览器的 `localStorage` 里，键名 `theme`）。换浏览器、无痕窗口或清了站点数据，会回到默认深色。
+
+- 想改浅色的背景/文字颜色：改 `assets/style.css` 里 `:root[data-theme="light"]` 那一段。
+- 想默认打开就是浅色：找到 `index.html` 和 `404.html` 开头的内联脚本，把 `var theme = "dark";` 改成 `var theme = "light";`。
+- 想让它跟随系统（手机/电脑开浅色就浅色）：把那段内联脚本改成读 `matchMedia("(prefers-color-scheme: light)")`，有需要可以让我加。
 
 > 图片格式要和后缀一致：把 `.jpg` 直接改名成 `.png` 不算换格式，有的浏览器会显示不出来。不确定的话用画图/截图工具另存为对应格式。
 

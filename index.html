@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>潜入 · QianRuawa</title>
   <meta name="theme-color" content="#0a0f18">
+  <script>
+    // 在样式生效前先定好主题，避免刷新时闪一下白/黑
+    (function () {
+      var theme = "dark";
+      try {
+        if (localStorage.getItem("theme") === "light") theme = "light";
+      } catch (error) {}
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", theme === "light" ? "#e9f2fa" : "#0a0f18");
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/style.css">
 </head>
@@ -13,6 +25,16 @@
 
   <div class="page">
     <aside class="profile">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换到浅色主题" title="切换明暗">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
+        </svg>
+      </button>
+
       <!-- 头像：把图片放到 assets/images/avatar.png 就会自动显示 -->
       <div class="avatar">
         <div class="avatar-inner">

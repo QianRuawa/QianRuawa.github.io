@@ -1,3 +1,31 @@
+const root = document.documentElement;
+const themeToggle = document.getElementById("theme-toggle");
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+function applyTheme(theme, persist) {
+  root.dataset.theme = theme;
+  if (persist) {
+    try {
+      localStorage.setItem("theme", theme);
+    } catch (error) {}
+  }
+  if (themeMeta) {
+    themeMeta.setAttribute("content", theme === "light" ? "#e9f2fa" : "#0a0f18");
+  }
+  if (themeToggle) {
+    const label = theme === "light" ? "切换到深色主题" : "切换到浅色主题";
+    themeToggle.setAttribute("aria-label", label);
+    themeToggle.setAttribute("title", label);
+  }
+}
+
+if (themeToggle) {
+  applyTheme(root.dataset.theme === "light" ? "light" : "dark", false);
+  themeToggle.addEventListener("click", () => {
+    applyTheme(root.dataset.theme === "light" ? "dark" : "light", true);
+  });
+}
+
 const year = document.getElementById("year");
 if (year) year.textContent = new Date().getFullYear();
 
@@ -27,7 +55,7 @@ if (sections.length && links.length) {
     const nearBottom =
       window.innerHeight + window.scrollY >=
       document.documentElement.scrollHeight - 8;
-    if (nearBottom) current = sections[sections.length - 1];
+    if (nearBottom && window.scrollY > 8) current = sections[sections.length - 1];
     setActive(current);
   };
 
