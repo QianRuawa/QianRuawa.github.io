@@ -11,7 +11,7 @@ index.html              首页（所有文字都在这里改）
 404.html                404 页面
 assets/
   style.css             样式（颜色变量在文件最上面）
-  main.js               一点点交互：明暗切换、年份、导航高亮
+  main.js               一点点交互：明暗切换、导航高亮、项目弹层、图片大图
   favicon.svg           网站图标
   images/
     avatar.png          头像（替换成自己的）
@@ -22,6 +22,10 @@ assets/
 ## 怎么改
 
 - **改名字 / 简介 / 项目 / 友链 / 关于**：打开 `index.html`，按中文注释找到对应区块，直接改文字。
+- **导航**：左侧顺序是 主页 / 简介 / 项目 / 友链 / 图片 / 关于，分别对应页面里的 `id`；加新板块时导航和 `<section>` 两边一起加。
+- **项目详情**：三张项目卡片可以点开，弹层文字在 `index.html` 底部的 `dlg-mod` / `dlg-game` / `dlg-wiki` 里。
+- **友链**：在 `friends` 区块里复制一个 `<a class="friend">`，改 `href`、名字和一句话介绍。
+- **图片**：在 `gallery` 区块里复制一个 `<figure class="shot">`，换图片和说明；点开就是大图。
 - **换头像**：准备一张正方形图片，命名成 `avatar.png`，覆盖 `assets/images/avatar.png`（建议 512×512 以上）。
 - **换壁纸**：准备一张横图，命名成 `wallpaper.jpg`，覆盖 `assets/images/wallpaper.jpg`（建议 1920×1080 以上）。
 - **换主题色**：打开 `assets/style.css`，深色改最上面 `:root` 里的 `--accent` 和 `--accent-2`；浅色改 `:root[data-theme="light"]` 里对应变量。
@@ -71,6 +75,37 @@ QQ 和邮箱的参考写法（把 QQ 号 / 邮箱换成自己的再取消注释�
 
 > 品牌图标（GitHub、B 站、QQ 等）的版权归各平台，放在个人主页用来链接自己的账号没问题，但不要改动标志或拿去做成自己的品牌。
 
+## 项目详情 / 友链 / 图片
+
+这三块都在 `index.html` 里，只改文字和链接，不用动 JS。
+
+**项目详情弹层**：三个 `<dialog>` 在页面底部（`id="dlg-mod"`、`dlg-game`、`dlg-wiki`），改标题、列表和最后一句就行。卡片文字在 `projects` 区块；如果删掉某个弹层，记得把对应卡片上的 `data-dialog` 一起删。
+
+**加友链**：复制这段放进 `friends` 容器：
+
+```html
+<a class="friend" href="https://example.com" target="_blank" rel="noopener">
+  <span class="friend-name">朋友的站</span>
+  <span class="friend-note">一句话介绍</span>
+  <span class="friend-arrow" aria-hidden="true">↗</span>
+</a>
+```
+
+空位是 `<div class="friend is-empty">`，不想留就整段删掉，网格会自动排列。
+
+**加图片**：把图放进 `assets/images/gallery/`，再复制：
+
+```html
+<figure class="shot">
+  <button class="shot-open" type="button" data-image="/assets/images/gallery/shot-01.jpg" data-caption="一句话说明">
+    <img src="/assets/images/gallery/shot-01.jpg" alt="一句话说明" loading="lazy">
+  </button>
+  <figcaption>一句话说明</figcaption>
+</figure>
+```
+
+图会按 16:10 裁切显示，点开看完整图。现在只支持图片，视频以后再说。
+
 ## 换完看不到更新？
 
 GitHub Pages 会把页面和图片缓存约 10 分钟。刚同步完就刷新，浏览器很可能还在用旧文件。
@@ -103,4 +138,6 @@ git push origin main
 
 - 项目卡片的真实名称、介绍和链接
 - 友链内容
-- 邮箱（想放的话）
+- 图片画廊里的截图、角色图
+- QQ / 邮箱图标（把要公开的地址发我就能加）
+- 首页欢迎语和简介还可以继续改

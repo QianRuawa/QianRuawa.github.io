@@ -47,15 +47,18 @@ if (sections.length && links.length) {
 
   const update = () => {
     ticking = false;
-    const probe = window.scrollY + window.innerHeight * 0.32;
+    const atTop = window.scrollY <= 24;
+    const probe = window.scrollY + Math.min(180, window.innerHeight * 0.22);
     let current = sections[0];
-    for (const section of sections) {
-      if (section.offsetTop <= probe) current = section;
+    if (!atTop) {
+      for (const section of sections) {
+        if (section.offsetTop <= probe) current = section;
+      }
+      const nearBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 8;
+      if (nearBottom && window.scrollY > 8) current = sections[sections.length - 1];
     }
-    const nearBottom =
-      window.innerHeight + window.scrollY >=
-      document.documentElement.scrollHeight - 8;
-    if (nearBottom && window.scrollY > 8) current = sections[sections.length - 1];
     setActive(current);
   };
 
@@ -69,3 +72,45 @@ if (sections.length && links.length) {
   window.addEventListener("resize", onScroll);
   update();
 }
+
+/* 项目详情弹层 */
+document.querySelectorAll(".card[data-dialog]").forEach((card) => {
+  const open = () => {
+    const dialog = document.getElementById(card.dataset.dialog);
+    if (dialog && typeof dialog.showModal === "function") dialog.showModal();
+  };
+  card.addEventListener("click", open);
+  card.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      open();
+    }
+  });
+});
+
+/* 图片大图 */
+const lightbox = document.getElementById("lightbox");
+if (lightbox) {
+  const image = document.getElementById("lightbox-img");
+  const caption = document.getElementById("lightbox-caption");
+  document.querySelectorAll(".shot-open").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (image) {
+        image.src = button.dataset.image;
+        image.alt = button.dataset.caption || "";
+      }
+      if (caption) caption.textContent = button.dataset.caption || "";
+      if (typeof lightbox.showModal === "function") lightbox.showModal();
+    });
+  });
+}
+
+/* 关闭弹层：点 X、点“关上”、点背景都行，Esc 由浏览器处理 */
+document.querySelectorAll("dialog").forEach((dialog) => {
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.querySelectorAll("[data-close]").forEach((button) => {
+    button.addEventListener("click", () => dialog.close());
+  });
+});

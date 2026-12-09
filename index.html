@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>潜入 · QianRuawa</title>
+  <title>QianRu · 潜入</title>
   <meta name="theme-color" content="#0a0f18">
   <script>
     // 在样式生效前先定好主题，避免刷新时闪一下白/黑
@@ -20,7 +20,7 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/style.css">
 </head>
-<body>
+<body id="home">
   <div class="wallpaper" aria-hidden="true"></div>
 
   <div class="page">
@@ -46,7 +46,7 @@
       <div class="identity">
         <h1 class="name">潜入</h1>
         <p class="handle">QianRuawa</p>
-        <p class="tagline">游戏设计 · Mod · 游戏 Wiki</p>
+        <p class="tagline">游戏制作 · Mod制作 · 游戏 Wiki</p>
       </div>
 
       <!-- 社交图标：想加 QQ / 邮箱 / 其他平台，看 README 的「加一个社交图标」 -->
@@ -64,9 +64,11 @@
       </div>
 
       <nav class="side-nav" aria-label="页面目录">
-        <a class="is-active" href="#about">简介</a>
+        <a class="is-active" href="#home">主页</a>
+        <a href="#about">简介</a>
         <a href="#projects">项目</a>
         <a href="#friends">友链</a>
+        <a href="#gallery">图片</a>
         <a href="#site">关于</a>
       </nav>
     </aside>
@@ -75,16 +77,21 @@
       <header class="hero">
         <p class="eyebrow">PERSONAL SITE · EST. 2026</p>
         <h2>欢迎来到 <em>潜入</em> 的小站</h2>
-        <p class="lead">这里放游戏设计、Mod 和一些想法。先做简单一点，以后慢慢加。</p>
+        <p class="lead">这里放游戏设计、Mod 和一些想法。慢慢把喜欢的东西搬上来。</p>
       </header>
 
       <section class="panel" id="about">
         <h3><span>01</span>简介</h3>
-        <p>游戏设计爱好者，喜欢拆系统、写设定、做 Mod。正在整理自己的游戏项目和一个游戏 Wiki，进度会慢慢更新。</p>
+        <p>游戏制作爱好者，喜欢画图、写设计、做 Mod。正在整理自己的游戏项目和一个游戏 Wiki，进度会慢慢更新。</p>
+        <p>平时用 Godot / Unity 做原型，用 Blender 做点模型，遇到喜欢的游戏会拆开看看它是怎么搭的。写文档比写代码多，但两边都乐在其中。</p>
+        <p>这个站记录三件事：做过的 Mod、在做的游戏，以及游戏设计相关的笔记。</p>
         <ul class="chips" aria-label="技能标签">
           <li>游戏制作与设计</li>
           <li>游戏Mod 制作</li>
-          <li>系统拆解</li>
+          <li>Godot</li>
+          <li>Unity</li>
+          <li>Blender</li>
+          <li>反编译拆解</li>
           <li>网页搭建</li>
         </ul>
       </section>
@@ -92,39 +99,83 @@
       <section class="panel" id="projects">
         <h3><span>02</span>项目</h3>
         <div class="cards">
-          <article class="card">
+          <article class="card" role="button" tabindex="0" aria-haspopup="dialog" aria-label="查看 Mod 作品详情" data-dialog="dlg-mod">
             <p class="card-kicker">MOD</p>
             <h4>Mod 作品</h4>
             <p>给喜欢的游戏做的模组，还没整理完。</p>
-            <p class="status is-wip"><i></i>整理中</p>
+            <div class="card-foot">
+              <p class="status is-wip"><i></i>整理中</p>
+              <span class="card-more" aria-hidden="true">详情 →</span>
+            </div>
           </article>
-          <article class="card">
+          <article class="card" role="button" tabindex="0" aria-haspopup="dialog" aria-label="查看游戏项目详情" data-dialog="dlg-game">
             <p class="card-kicker">GAME</p>
             <h4>游戏项目</h4>
             <p>自己的游戏原型，做到哪写到哪。</p>
-            <p class="status is-live"><i></i>进行中</p>
+            <div class="card-foot">
+              <p class="status is-live"><i></i>进行中</p>
+              <span class="card-more" aria-hidden="true">详情 →</span>
+            </div>
           </article>
-          <article class="card">
+          <article class="card" role="button" tabindex="0" aria-haspopup="dialog" aria-label="查看游戏 Wiki 详情" data-dialog="dlg-wiki">
             <p class="card-kicker">WIKI</p>
             <h4>游戏 Wiki</h4>
             <p>设定、资料和玩法笔记的归档。</p>
-            <p class="status"><i></i>搭建中</p>
+            <div class="card-foot">
+              <p class="status"><i></i>搭建中</p>
+              <span class="card-more" aria-hidden="true">详情 →</span>
+            </div>
           </article>
         </div>
       </section>
 
       <section class="panel" id="friends">
         <h3><span>03</span>友链</h3>
-        <div class="friend-empty">
-          <p>这里还空着。以后会放朋友们的站点。</p>
-          <p class="muted">想交换友链的话，去 <a href="https://github.com/QianRuawa" target="_blank" rel="noopener">GitHub</a> 找我。</p>
+        <div class="friends">
+          <a class="friend" href="https://github.com/QianRuawa" target="_blank" rel="noopener">
+            <span class="friend-name">GitHub</span>
+            <span class="friend-note">@QianRuawa · 找我聊天</span>
+            <span class="friend-arrow" aria-hidden="true">↗</span>
+          </a>
+          <div class="friend is-empty">
+            <span class="friend-name">你的站点</span>
+            <span class="friend-note">想交换友链，去 GitHub 找我</span>
+          </div>
+          <div class="friend is-empty">
+            <span class="friend-name">还差一个</span>
+            <span class="friend-note">慢慢来，先把位置留着</span>
+          </div>
         </div>
       </section>
 
+      <section class="panel" id="gallery">
+        <h3><span>04</span>图片</h3>
+        <div class="gallery">
+          <figure class="shot">
+            <button class="shot-open" type="button" data-image="/assets/images/wallpaper.jpg" data-caption="现在的壁纸">
+              <img src="/assets/images/wallpaper.jpg" alt="现在的壁纸：动漫里的办公室" loading="lazy">
+            </button>
+            <figcaption>现在的壁纸</figcaption>
+          </figure>
+          <figure class="shot">
+            <button class="shot-open" type="button" data-image="/assets/images/avatar.png" data-caption="头像">
+              <img src="/assets/images/avatar.png" alt="潜入的头像" loading="lazy">
+            </button>
+            <figcaption>头像</figcaption>
+          </figure>
+          <div class="shot is-empty">
+            <span>下一张</span>
+            <span class="shot-note">截图、角色图都可以放这里</span>
+          </div>
+        </div>
+        <p class="muted">换图只要覆盖 <code>assets/images/</code> 里的同名文件；想加新图，看 <a href="https://github.com/QianRuawa/QianRuawa.github.io/blob/main/README.md" target="_blank" rel="noopener">README</a>。</p>
+      </section>
+
       <section class="panel" id="site">
-        <h3><span>04</span>关于这个站</h3>
-        <p>手写的 HTML / CSS，放在 GitHub Pages 上，没有框架和构建步骤，改起来不折腾。</p>
-        <p class="muted">想换壁纸就覆盖 <code>assets/images/wallpaper.jpg</code>，想换头像就覆盖 <code>assets/images/avatar.png</code>，不用改代码。</p>
+        <h3><span>05</span>关于这个站</h3>
+        <p>这个站是手写 HTML / CSS / 一点点 JavaScript，托管在 GitHub Pages，没有框架、没有构建步骤，克隆下来就能改。</p>
+        <p>换壁纸就覆盖 <code>assets/images/wallpaper.jpg</code>，换头像就覆盖 <code>assets/images/avatar.png</code>，不用改代码。</p>
+        <p class="muted">想知道每个板块怎么加，见 <a href="https://github.com/QianRuawa/QianRuawa.github.io/blob/main/README.md" target="_blank" rel="noopener">README</a>；左上角可以切换深浅色。</p>
       </section>
 
       <footer class="footer">
@@ -133,6 +184,57 @@
       </footer>
     </main>
   </div>
+
+  <dialog class="modal" id="dlg-mod" aria-labelledby="dlg-mod-title">
+    <button class="modal-x" type="button" data-close aria-label="关闭">×</button>
+    <p class="modal-kicker">MOD · 整理中</p>
+    <h2 class="modal-title" id="dlg-mod-title">Mod 作品</h2>
+    <p>给喜欢的游戏做的模组，主要是角色外观、界面和玩法方向的小改动。</p>
+    <ul class="modal-list">
+      <li>游戏名和改了哪些地方</li>
+      <li>兼容版本和已知问题</li>
+      <li>截图与安装说明</li>
+      <li>下载链接（整理完再放）</li>
+    </ul>
+    <p class="muted">现在还是半成品，整理完再放下载和安装说明。</p>
+    <button class="btn modal-close" type="button" data-close>关上</button>
+  </dialog>
+
+  <dialog class="modal" id="dlg-game" aria-labelledby="dlg-game-title">
+    <button class="modal-x" type="button" data-close aria-label="关闭">×</button>
+    <p class="modal-kicker">GAME · 进行中</p>
+    <h2 class="modal-title" id="dlg-game-title">游戏项目</h2>
+    <p>一个自己的游戏原型：先从一个小循环开始，边做边把系统和设定写下来。</p>
+    <ul class="modal-list">
+      <li>设计文档和核心循环</li>
+      <li>系统拆解与关卡笔记</li>
+      <li>原型截图</li>
+      <li>开发日志</li>
+    </ul>
+    <p class="muted">做到能玩的那一步，会在这里放试玩。</p>
+    <button class="btn modal-close" type="button" data-close>关上</button>
+  </dialog>
+
+  <dialog class="modal" id="dlg-wiki" aria-labelledby="dlg-wiki-title">
+    <button class="modal-x" type="button" data-close aria-label="关闭">×</button>
+    <p class="modal-kicker">WIKI · 搭建中</p>
+    <h2 class="modal-title" id="dlg-wiki-title">游戏 Wiki</h2>
+    <p>游戏设计相关的设定、系统、关卡和数值笔记归档。</p>
+    <ul class="modal-list">
+      <li>世界观与设定</li>
+      <li>核心玩法与系统</li>
+      <li>关卡笔记</li>
+      <li>数值表</li>
+    </ul>
+    <p class="muted">先按主题慢慢补，不追求一次写完。</p>
+    <button class="btn modal-close" type="button" data-close>关上</button>
+  </dialog>
+
+  <dialog class="lightbox" id="lightbox" aria-label="查看大图">
+    <button class="modal-x" type="button" data-close aria-label="关闭">×</button>
+    <img id="lightbox-img" src="/assets/images/wallpaper.jpg" alt="">
+    <p id="lightbox-caption"></p>
+  </dialog>
 
   <script src="/assets/main.js"></script>
 </body>
