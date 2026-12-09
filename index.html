@@ -23,18 +23,48 @@
 <body id="home">
   <div class="wallpaper" aria-hidden="true"></div>
 
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#home" aria-label="回到主页">
+        <span class="brand-mark" aria-hidden="true">QR</span>
+        <span class="brand-name">潜入的小站</span>
+      </a>
+
+      <nav class="topnav" aria-label="页面目录">
+        <a class="is-active" href="#home">主页</a>
+        <a href="#about">简介</a>
+        <a href="#projects">项目</a>
+        <a href="#friends">友链</a>
+        <a href="#gallery">图片</a>
+        <a href="#site">关于</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="topbar-btn" id="layout-toggle" type="button" aria-haspopup="dialog" aria-controls="layout-dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h10M4 17h13"></path>
+            <circle cx="7" cy="7" r="1.6" fill="currentColor" stroke="none"></circle>
+            <circle cx="17" cy="12" r="1.6" fill="currentColor" stroke="none"></circle>
+            <circle cx="11" cy="17" r="1.6" fill="currentColor" stroke="none"></circle>
+          </svg>
+          <span>布局</span>
+        </button>
+
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换到浅色主题" title="切换明暗">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
   <div class="page">
     <aside class="profile">
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换到浅色主题" title="切换明暗">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"></circle>
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
-        </svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
-        </svg>
-      </button>
-
       <!-- 头像：把图片放到 assets/images/avatar.png 就会自动显示 -->
       <div class="avatar">
         <div class="avatar-inner">
@@ -62,15 +92,6 @@
           </svg>
         </a>
       </div>
-
-      <nav class="side-nav" aria-label="页面目录">
-        <a class="is-active" href="#home">主页</a>
-        <a href="#about">简介</a>
-        <a href="#projects">项目</a>
-        <a href="#friends">友链</a>
-        <a href="#gallery">图片</a>
-        <a href="#site">关于</a>
-      </nav>
     </aside>
 
     <main class="main">
@@ -80,7 +101,7 @@
         <p class="lead">这里放游戏设计、Mod 和一些想法。慢慢把喜欢的东西搬上来。</p>
       </header>
 
-      <section class="panel" id="about">
+      <section class="panel" data-module="about" id="about">
         <h3><span>01</span>简介</h3>
         <p>游戏制作爱好者，喜欢画图、写设计、做 Mod。正在整理自己的游戏项目和一个游戏 Wiki，进度会慢慢更新。</p>
         <p>平时用 Godot / Unity 做原型，用 Blender 做点模型，遇到喜欢的游戏会拆开看看它是怎么搭的。写文档比写代码多，但两边都乐在其中。</p>
@@ -96,7 +117,7 @@
         </ul>
       </section>
 
-      <section class="panel" id="projects">
+      <section class="panel" data-module="projects" id="projects">
         <h3><span>02</span>项目</h3>
         <div class="cards">
           <article class="card" role="button" tabindex="0" aria-haspopup="dialog" aria-label="查看 Mod 作品详情" data-dialog="dlg-mod">
@@ -129,7 +150,7 @@
         </div>
       </section>
 
-      <section class="panel" id="friends">
+      <section class="panel" data-module="friends" id="friends">
         <h3><span>03</span>友链</h3>
         <div class="friends">
           <a class="friend" href="https://github.com/QianRuawa" target="_blank" rel="noopener">
@@ -148,7 +169,7 @@
         </div>
       </section>
 
-      <section class="panel" id="gallery">
+      <section class="panel" data-module="gallery" id="gallery">
         <h3><span>04</span>图片</h3>
         <div class="gallery">
           <figure class="shot">
@@ -171,11 +192,11 @@
         <p class="muted">换图只要覆盖 <code>assets/images/</code> 里的同名文件；想加新图，看 <a href="https://github.com/QianRuawa/QianRuawa.github.io/blob/main/README.md" target="_blank" rel="noopener">README</a>。</p>
       </section>
 
-      <section class="panel" id="site">
+      <section class="panel" data-module="site" id="site">
         <h3><span>05</span>关于这个站</h3>
         <p>这个站是手写 HTML / CSS / 一点点 JavaScript，托管在 GitHub Pages，没有框架、没有构建步骤，克隆下来就能改。</p>
         <p>换壁纸就覆盖 <code>assets/images/wallpaper.jpg</code>，换头像就覆盖 <code>assets/images/avatar.png</code>，不用改代码。</p>
-        <p class="muted">想知道每个板块怎么加，见 <a href="https://github.com/QianRuawa/QianRuawa.github.io/blob/main/README.md" target="_blank" rel="noopener">README</a>；左上角可以切换深浅色。</p>
+        <p class="muted">想知道每个板块怎么加，见 <a href="https://github.com/QianRuawa/QianRuawa.github.io/blob/main/README.md" target="_blank" rel="noopener">README</a>；右上角可以切换深浅色，也可以点「布局」调整模块顺序。</p>
       </section>
 
       <footer class="footer">
@@ -234,6 +255,23 @@
     <button class="modal-x" type="button" data-close aria-label="关闭">×</button>
     <img id="lightbox-img" src="/assets/images/wallpaper.jpg" alt="">
     <p id="lightbox-caption"></p>
+  </dialog>
+
+  <dialog class="layout-dialog" id="layout-dialog" aria-labelledby="layout-title">
+    <div class="layout-head">
+      <div>
+        <p class="modal-kicker">LAYOUT</p>
+        <h2 class="layout-title" id="layout-title">调整模块</h2>
+      </div>
+      <button class="modal-x" type="button" data-close aria-label="关闭">×</button>
+    </div>
+    <p class="layout-hint">上下移动或隐藏模块，改完立即生效，并记在这台浏览器里。</p>
+    <ol class="layout-list" id="layout-list"></ol>
+    <p class="layout-sync">想让所有访客都看到：点「复制配置」，粘贴到 <code>assets/main.js</code> 顶部的 <code>DEFAULT_LAYOUT</code>，再提交。</p>
+    <div class="layout-actions">
+      <button class="btn btn-ghost" id="layout-reset" type="button">恢复默认</button>
+      <button class="btn btn-primary" id="layout-copy" type="button">复制配置</button>
+    </div>
   </dialog>
 
   <script src="/assets/main.js"></script>
